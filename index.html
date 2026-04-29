@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>vuln-notes &mdash; Training App (intentionally vulnerable)</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- ============================================================ -->
+  <!-- TRAINING BANNER — must remain visible at the top of the page -->
+  <!-- This banner is NOT decorative; it is part of the safety       -->
+  <!-- contract of the application. Do not remove.                   -->
+  <!-- ============================================================ -->
+  <div class="training-banner" role="alert">
+    <strong>&#9888;&#65039; Training App &mdash; Intentionally Vulnerable.</strong>
+    Do not enter real data, real passwords, or real personal information.
+  </div>
+
+  <header>
+    <h1>&#128221; vuln-notes</h1>
+    <p class="tagline">A tiny notes app, on purpose insecure, for the Bolt IoT Agentic Programming Training.</p>
+  </header>
+
+  <main>
+    <section>
+      <h2>Add a note</h2>
+      <form id="add-form">
+        <input id="note-title" type="text" placeholder="Note title" required>
+        <textarea id="note-body" placeholder="Write something..." rows="3"></textarea>
+        <button type="submit">Add note</button>
+      </form>
+    </section>
+
+    <section>
+      <h2>Search</h2>
+      <input id="search" type="text" placeholder="Search by text...">
+      <input id="smart-search" type="text" placeholder='Smart search (e.g. note.body.length > 50) &mdash; press Enter'>
+    </section>
+
+    <section>
+      <h2>Notes</h2>
+      <div id="note-list"></div>
+    </section>
+
+    <section class="admin">
+      <h2>Admin</h2>
+      <button id="admin-login">Sign in as admin</button>
+      <div class="admin-only">
+        <h3>Import notes from JSON</h3>
+        <form id="import-form">
+          <textarea id="import-json" rows="4" placeholder='{"notes":[{"id":1,"title":"...","body":"...","createdAt":0}]}'></textarea>
+          <button type="submit">Import</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>
+      &#128218; Part of the
+      <a href="https://boltiot.com" target="_blank" rel="noopener">Bolt IoT Agentic Programming Training</a>.
+      <a href="https://github.com/boltiot/vuln-notes-training" target="_blank" rel="noopener">Source on GitHub</a> &middot;
+      <strong>Intentionally vulnerable &mdash; do not deploy.</strong>
+    </p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
